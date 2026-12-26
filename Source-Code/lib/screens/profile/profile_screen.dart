@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../state/vaulta_store.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common_widgets.dart';
@@ -324,6 +326,84 @@ class ProfileScreen extends StatelessWidget {
                       builder: (_) => const WhatsappGroupScreen(),
                     ),
                   ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          const SectionHeader(title: 'Local Data Management'),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.download_outlined),
+                  title: const Text('Export Data Summary (JSON)'),
+                  subtitle: const Text('Copy your offline Vaulta counts and profile snapshot'),
+                  onTap: () {
+                    final summary = const JsonEncoder.withIndent('  ').convert({
+                      'app': 'Vaulta',
+                      'version': '1.0.0+1',
+                      'exportedAt': DateTime.now().toIso8601String(),
+                      'profile': {
+                        'name': user?.name ?? '',
+                        'email': user?.email ?? '',
+                        'role': user?.role ?? 'user',
+                        'occupation': user?.occupation ?? '',
+                        'state': user?.state ?? '',
+                      },
+                      'counts': {
+                        'documents': store.documents.length,
+                        'applications': store.applications.length,
+                        'checklistItems': store.checklist.length,
+                        'learningRecords': store.learningRecords.length,
+                        'notifications': store.notifications.length,
+                        'supportTickets': store.tickets.length,
+                      },
+                    });
+                    Clipboard.setData(ClipboardData(text: summary));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Offline data summary copied as JSON'),
+                      ),
+                    );
+                  },
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.restart_alt_outlined,
+                      color: AppTheme.amberWarn),
+                  title: const Text('Reset Demo Data'),
+                  subtitle: const Text('Restore seeded documents, tasks, and notices'),
+                  onTap: () async {
+                    final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('Reset Demo Data?'),
+                        content: const Text(
+                          'This restores default seeded documents, applications, checklists, and tickets.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(ctx, false),
+                            child: const Text('Cancel'),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(ctx, true),
+                            child: const Text('Reset'),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (ok == true && context.mounted) {
+                      await store.resetDemoData();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Demo data restored')),
+                        );
+                      }
+                    }
+                  },
                 ),
               ],
             ),
