@@ -1,9 +1,12 @@
-# assets/
+# assets/ — Vaulta Screenshots & Media
 
-Screenshots and marketing images for the app.
+Store documentation screenshots for **Vaulta** inside [`screenshots/`](screenshots/) in numbered order:
 
-- `screenshots/` — app screenshots used in `README.md`, changelog entries and store listings.
-  Name them in display order, e.g. `01-dashboard.png`, `02-list.png`, `03-form.png`.
+- `01-login.png` — Login & Registration screen
+- `02-dashboard.png` — Home Dashboard
+- `03-services.png` — Government Services & Scheme catalog
+- `04-vault.png` — Document Storage & Categories
+- `05-eligibility.png` — Eligibility Checker & Application flow
+- `06-profile.png` — Profile, Security & Admin Hub
 
-This folder is for documentation only. If the Flutter app needs bundled images, put those in
-`Source-Code/assets/` and register them in `Source-Code/pubspec.yaml` under `flutter: assets:`.
+This folder is for documentation and changelog references only. App icons and runtime assets live under `Source-Code/`.

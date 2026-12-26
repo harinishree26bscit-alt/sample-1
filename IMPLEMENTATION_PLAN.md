@@ -71,14 +71,14 @@ Build **Vaulta**, an offline-first Flutter mobile application (Android & Web) th
   - `screens/` — feature folders: `auth/`, `home/`, `services/`, `vault/`, `search/`, `checklist/`, `notifications/`, `learn/`, `support/`, `profile/`, `admin/`, `main_shell.dart`
 
 ## Milestones
-| Milestone | Delivers | Verification |
-|---|---|---|
-| M1 | Project scaffold, theme, models, seed data, offline store | `flutter analyze` |
-| M2 | Login/Registration (#1), Main Shell (#25), Home Dashboard (#2), Smart Search (#9) | `flutter analyze` |
-| M3 | Vault (#4), Categories (#5), Upload (#10), Preview (#11), Document Security (#22) | `flutter analyze` |
-| M4 | Services (#3), Scheme Details (#16), Eligibility Checker (#6), Required Docs (#7), Guidance (#8), Application Wizard (#12), Progress Tracker (#13) | `flutter analyze` |
-| M5 | Checklist (#14), Notifications (#15), Topic Guidance (#17), Learning Records (#18) | `flutter analyze` |
-| M6 | FAQ (#19), Help & Support (#20), Profile (#21), Admin Dashboard (#23), Mentor WhatsApp Group (#24), unit/widget tests, Release APK | `flutter analyze`, `flutter test`, `flutter build apk --release` |
+| Milestone | Delivers | Verification | Status |
+|---|---|---|---|
+| M1 | Project scaffold, theme, models, seed data, offline store | `flutter analyze` | Done |
+| M2 | Login/Registration (#1), Main Shell (#25), Home Dashboard (#2), Smart Search (#9) | `flutter analyze`, widget tests | Done |
+| M3 | Vault (#4), Categories (#5), Upload (#10), Preview (#11), Document Security (#22) | `flutter analyze`, unit & widget tests | Done |
+| M4 | Services (#3), Scheme Details (#16), Eligibility Checker (#6), Required Docs (#7), Guidance (#8), Application Wizard (#12), Progress Tracker (#13) | `flutter analyze`, unit & widget tests | Done |
+| M5 | Checklist (#14), Notifications (#15), Topic Guidance (#17), Learning Records (#18) | `flutter analyze`, unit & widget tests | Done |
+| M6 | FAQ (#19), Help & Support (#20), Profile (#21), Admin Dashboard (#23), Mentor WhatsApp Group (#24), Release APK | `flutter analyze`, `flutter test`, `flutter build apk --release` | Done (`apk/vaulta-1.0.0.apk`, 51.01 MB) |
 
 ## Risks & Open Questions
 - **WhatsApp group link:** Uses a configurable placeholder invite URL opened via `url_launcher` with copy-link fallback (never hardcoding a private invite).
