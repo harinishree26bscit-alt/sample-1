@@ -1,20 +1,33 @@
-# Source-Code/
+# Source-Code/ — Vaulta Flutter App
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+This folder contains the **Vaulta** Flutter project (`com.example.vaulta`, version `1.0.0+1`) targeting Android and Web.
+
+## Quick Commands
 
 ```powershell
-cd Source-Code
+# Install dependencies
 flutter pub get
+
+# Static analysis & tests
+flutter analyze
+flutter test
+
+# Web preview (Chrome)
 flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
+
+# Android device / emulator
+flutter run
+
+# Release APK build
 flutter build apk --release
 ```
 
-## Starting a new project here
+## Key Folders
 
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+- `lib/main.dart` — app bootstrap & `VaultaStore` initialization
+- `lib/app.dart` — Material 3 theme binding & auth gate
+- `lib/state/vaulta_store.dart` — offline-first `ChangeNotifier` + `SharedPreferences`
+- `lib/models/models.dart` — typed domain models with JSON serialization
+- `lib/data/seed_data.dart` — offline catalog of schemes, services, guides & FAQs
+- `lib/screens/` — all 25 integrated feature modules organized by area
+- `test/` — unit and widget test suites

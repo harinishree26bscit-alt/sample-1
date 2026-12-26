@@ -1,15 +1,22 @@
-# apk/
+# apk/ — Vaulta Release Artifacts
 
-Release APKs are copied here after a build. Generated artifacts — do not edit by hand.
+Release APKs built from [`Source-Code/`](../Source-Code/) are copied here for easy sideloading. Generated `.apk` / `.aab` binaries are kept local and excluded from Git commits.
+
+## Latest Local Build
+
+- **Artifact:** `vaulta-1.0.0.apk` (`51.01 MB`, `53,488,860` bytes)
+- **Package ID:** `com.example.vaulta`
+- **Version:** `1.0.0` (`+1`)
+
+## Rebuild & Install
 
 ```powershell
 cd ..\Source-Code
 flutter build apk --release
-Copy-Item ..\Source-Code\build\app\outputs\flutter-apk\app-release.apk .\<app_name>-1.0.0.apk
+Copy-Item .\build\app\outputs\flutter-apk\app-release.apk ..\apk\vaulta-1.0.0.apk
+
+# Install onto a connected Android device
+adb install -r ..\apk\vaulta-1.0.0.apk
 ```
 
-Install on a connected phone with `adb install -r <file>.apk`, or with
-`flutter install` from `Source-Code/`.
-
-Release builds currently use the Flutter debug signing config. Configure a production
-keystore before publishing to a store.
+Release builds currently use the Flutter debug signing config for easy testing. Configure a dedicated release keystore before publishing to the Play Store.
