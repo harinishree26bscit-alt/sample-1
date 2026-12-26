@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c9167f7] - 2026-12-26 19:53:15 IST
+
+- **Progression**: `64c7ef1` --> `d81dd46` --> `c9167f7`
+- **Old Commit Hash**: `64c7ef1`
+- **New Commit Hash**: `c9167f7`
+- **Timestamp (IST)**: `2026-12-26 19:53:15 IST`
+- **Commit Message**: `feat(profile): add local JSON data export and demo reset controls`
+
+### Progression Summary
+Added Local Data Management controls inside ProfileScreen to copy a formatted JSON snapshot of profile and record counts to clipboard and restore default demo data after confirmation.
+Verified with flutter analyze (0 errors, 0 warnings) and flutter test (14/14 passing).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-26__19-00-40.log (1,502 bytes) is the latest session log from 2026-12-26.
+It records the VS Code session leading into these documentation, test, and feature commits.
+No sensitive credentials or raw keystrokes are reproduced in this changelog.
+
+---
+
 ## [64c7ef1] - 2026-12-26 19:53:14 IST
 
 - **Progression**: `5fc0c2a` --> `0037874` --> `64c7ef1`
