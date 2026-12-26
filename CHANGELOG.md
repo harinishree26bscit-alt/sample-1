@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5036c57] - 2026-12-26 19:32:11 IST
+
+- **Progression**: `14099bc` --> `27cb2e6` --> `5036c57`
+- **Old Commit Hash**: `14099bc`
+- **New Commit Hash**: `5036c57`
+- **Timestamp (IST)**: `2026-12-26 19:32:11 IST`
+- **Commit Message**: `docs(project): update app description and apk/source setup guides`
+
+### Progression Summary
+Updated Source-Code/pubspec.yaml description to reflect Vaulta instead of the default Flutter placeholder.
+Rewrote Source-Code/README.md with Vaulta-specific commands and folder overview for all 25 modules.
+Updated apk/README.md with exact local vaulta-1.0.0.apk metadata, package ID, version, and adb install command.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-26__19-00-40.log (1,502 bytes) remains the latest session log from 2026-12-26.
+It matches the documentation and commit-granularity updates requested in VS Code.
+No sensitive credentials or raw keystrokes are reproduced in this changelog.
+
+---
+
 ## [14099bc] - 2026-12-26 19:27:55 IST
 
 - **Progression**: `90be383` --> `0bcf331` --> `d92e62d` --> `14099bc`
